@@ -67,12 +67,11 @@ Use these starting points, discovering exact files with `rg` as needed:
 | `src/routes/docs/themes/+page.svelte`     | `crates/ui/src/theme.rs`, theme loading and overrides, settings UI                                                              |
 | `src/routes/docs/logs/+page.svelte`       | `crates/sonora/src/logging.rs`, `crates/state/src/logging.rs`, storage paths                                                    |
 | `src/routes/faq/+page.svelte`             | Auth, playback, platform initialization, packaging, and error paths supporting each answer                                      |
-| `src/routes/docs/roadmap/+page.svelte`    | Implemented features at `TARGET` and release sections in `CHANGELOG.md`                                                         |
 | Introduction, help, vision                | Changed onboarding, support links, or explicit project policy                                                                   |
 
 Trace settings through serialization, defaults, and UI rather than inferring their names from display labels. Verify shortcut contexts and platform guards. Check concrete error messages, ports, environment variables, paths, and provider limitations where the docs mention them.
 
-Do not add unreleased feature instructions, availability notes, or development-build sections to the docs or FAQ. Remove any such material encountered during the audit. Existing roadmap plans may remain, but development commits do not make an item shipped and should not introduce new plans. Mark items as shipped only when the selected release or an earlier published release supports that status. Preserve the existing `Entry.done` convention: a release string when known, `true` only for verified shipped work whose release is unknown. Do not invent release numbers, plans, or project policy.
+Do not add unreleased feature instructions, availability notes, or development-build sections to the docs or FAQ. Remove any such material encountered during the audit. Do not invent release numbers, plans, or project policy.
 
 ## Edit the website
 
