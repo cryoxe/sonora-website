@@ -90,7 +90,12 @@
 	let uses = new Map<string, Use[]>();
 	/** The spot each label points at, kept while it stays in view so labels hold still on scroll. */
 	let anchors = new Map<string, Spot>();
-	let scanning = 0;
+	/** Set once the map unmounts, so a scan still under way drops its results. */
+	let stopped = false;
+	/** Whether a scan is under way. */
+	let busy = false;
+	/** Whether the mock changed during the scan under way, so another follows it. */
+	let again = false;
 	let settle = 0;
 	let queued = 0;
 	let resting = 0;
@@ -121,7 +126,7 @@
 			clearTimeout(settle);
 			clearTimeout(resting);
 			cancelAnimationFrame(queued);
-			scanning++;
+			stopped = true;
 		};
 	});
 
@@ -158,6 +163,26 @@
 	}
 
 	/**
+	 * Scans now, or right after the scan under way when one is running. A change never cuts a scan
+	 * short, because the mock changes every few seconds and a scan that slow frames stretch past
+	 * that would never finish, leaving the page on its loading state.
+	 */
+	async function scan() {
+		if (busy) {
+			again = true;
+			return;
+		}
+		busy = true;
+		again = false;
+		try {
+			await probe();
+		} finally {
+			busy = false;
+		}
+		if (again && !stopped) scan();
+	}
+
+	/**
 	 * Finds which token paints each colour of every element by group testing. Each pass repaints
 	 * the tokens whose number has one bit set with a marker colour, and a second round does the same
 	 * for the complement of each number, so the passes a colour changes
@@ -165,22 +190,21 @@
 	 * their numbers combined, which no mock colour does. Every pass sets its markers and puts them
 	 * back within one task, so no frame ever paints them.
 	 */
-	async function scan() {
+	async function probe() {
 		const roots = regions();
 		if (!roots.length) return;
-		const run = ++scanning;
 		const elements = roots.flatMap((root) => [root, ...root.querySelectorAll('*')]);
 		const names = FIELDS.map((token) => `--m-${token.replaceAll('_', '-')}`);
 		probing = true;
 		await tick();
-		if (run !== scanning) return;
+		if (stopped) return;
 		const base = read(elements);
 		const bits = Math.ceil(Math.log2(FIELDS.length + 2));
 		const full = (1 << bits) - 1;
 		const masks = base.map(() => new Array<number>(PROPS.length).fill(0));
 		const inverse = base.map(() => new Array<number>(PROPS.length).fill(0));
 		for (let pass = 0; pass < bits * 2; pass++) {
-			if (run !== scanning) return;
+			if (stopped) return;
 			const bit = pass % bits;
 			const flipped = pass >= bits;
 			const code = (index: number) => (flipped ? ~(index + 1) & full : index + 1);
@@ -206,7 +230,7 @@
 			});
 			await tick();
 		}
-		if (run !== scanning) return;
+		if (stopped) return;
 
 		const found = new Map<string, Use[]>();
 		const add = (mask: number, use: Use) => {
