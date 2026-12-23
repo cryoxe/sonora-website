@@ -12,8 +12,12 @@
 <h2 id="sonora-session">Sonora Session</h2>
 <p>
 	Choose <strong>Start a Session</strong> and share the six-digit code. Friends join with
-	<strong>Join a Session…</strong>. Everyone has to be signed in to the same service, and local
-	files aren't shared.
+	<strong>Join a Session…</strong>. You can each use a different service, and Sonora finds every
+	song on yours. If yours doesn't have it, playback pauses until the next song.
+</p>
+<p>
+	Everyone needs to be signed in to a streaming service. Local files aren't shared. With friends on
+	other services, everyone needs Sonora 0.54 or newer.
 </p>
 
 <h2 id="spotify-jams">Spotify Jams</h2>

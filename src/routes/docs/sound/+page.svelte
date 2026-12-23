@@ -27,6 +27,10 @@
 	<li>right-click a filter to remove it</li>
 </ul>
 <p>
+	<strong>Limiter</strong>, also in Advanced mode, lets you boost without clipping. It turns down
+	only the peaks that would clip.
+</p>
+<p>
 	<strong>Import and export</strong> reads Equalizer APO profiles, the format AutoEQ and Room EQ
 	Wizard publish. <strong>Device rules</strong> switch presets when you change output devices.
 </p>

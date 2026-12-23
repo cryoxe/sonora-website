@@ -134,7 +134,8 @@
 
 				<Question id="sign-in-window" question="Why doesn't the sign-in window open on Linux?">
 					<p>
-						The login windows for YouTube Music, Apple Music and Deezer need WebKitGTK, either
+						The login windows for YouTube Music, Apple Music, Deezer and SoundCloud need WebKitGTK,
+						either
 						<code>webkit2gtk-4.1</code> or <code>4.0</code>. Without it Sonora shows
 						<strong>Browser sign-in is unavailable</strong> and offers cookie pasting instead. That works
 						just as well.
@@ -191,13 +192,13 @@
 			<div class="questions">
 				<Question id="settings-not-saved" question="Why don't my settings changes stick?">
 					<p>
-						You probably broke the formatting of settings.json. Sonora shows
-						<strong>Fix line N of settings.json to save changes</strong> and won't save anything
+						You probably broke the formatting of settings.toml. Sonora shows
+						<strong>Fix line N of settings.toml to save changes</strong> and won't save anything
 						until you fix it. See <a href="/docs/settings">Settings file</a>.
 					</p>
 					<p>
-						If your settings are lost, the previous version is in <code>sonora.backup.json</code> next
-						to settings.json.
+						If your settings are lost, the previous version is in <code>settings.backup.toml</code>
+						next to settings.toml.
 					</p>
 				</Question>
 			</div>

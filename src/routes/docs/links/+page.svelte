@@ -6,10 +6,18 @@
 </script>
 
 <svelte:head>
-	<title>Opening links · Sonora docs</title>
+	<title>Links · Sonora docs</title>
 </svelte:head>
 
-<h1>Opening links</h1>
+<h1>Links</h1>
+<h2 id="sharing">Sharing a link</h2>
+<p>
+	Under <strong>Copy link</strong> in the menu of a song, album or artist, the service's own name
+	copies its link. <strong>Sonora</strong> copies a <code>sono.rs</code> link, a page that opens the music
+	on whatever service your friend uses.
+</p>
+
+<h2 id="opening">Opening a link</h2>
 <p>Paste a music service link into Sonora's search field to open it.</p>
 
 <h2 id="browser">From your browser</h2>

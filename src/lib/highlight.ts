@@ -6,6 +6,33 @@ export type Token = {
 const JSON_TOKEN =
 	/("(?:[^"\\]|\\.)*")(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|\b(true|false|null)\b|([{}[\],:])/g;
 
+const TOML_TOKEN =
+	/(#.*)|(^[ \t]*\[[^\]\n]*\])|([\w-]+(?:\.[\w-]+)*)(?=\s*=)|("(?:[^"\\\n]|\\.)*")|(-?\d+(?:\.\d+)?)|\b(true|false)\b|([{}[\],=])/gm;
+
+/** Splits TOML into colored tokens, as leniently as `highlightJson` does. A comment stays plain. */
+export function highlightToml(source: string): Token[] {
+	const tokens: Token[] = [];
+	let last = 0;
+
+	for (const match of source.matchAll(TOML_TOKEN)) {
+		const [whole, comment, header, key, string, number, literal] = match;
+		if (match.index > last) tokens.push({ kind: 'plain', text: source.slice(last, match.index) });
+
+		let kind: Token['kind'] = 'punct';
+		if (comment) kind = 'plain';
+		else if (header || key) kind = 'key';
+		else if (string) kind = 'string';
+		else if (number) kind = 'number';
+		else if (literal) kind = 'literal';
+		tokens.push({ kind, text: whole });
+
+		last = match.index + whole.length;
+	}
+
+	if (last < source.length) tokens.push({ kind: 'plain', text: source.slice(last) });
+	return tokens;
+}
+
 /** Splits JSON into colored tokens. It is lenient, so snippets with `...` or other gaps still come out, with the unknown parts left plain. */
 export function highlightJson(source: string): Token[] {
 	const tokens: Token[] = [];

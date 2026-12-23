@@ -1,11 +1,12 @@
 <script lang="ts">
-	import { highlightJson } from '$lib/highlight';
+	import { highlightJson, highlightToml } from '$lib/highlight';
 	import CopyButton from '../CopyButton.svelte';
 
 	/** `lang` turns on highlighting. Without it the text is shown as is. */
-	let { text, label, lang }: { text: string; label?: string; lang?: 'json' } = $props();
+	let { text, label, lang }: { text: string; label?: string; lang?: 'json' | 'toml' } = $props();
 
-	const tokens = $derived(lang === 'json' ? highlightJson(text) : null);
+	const highlight = { json: highlightJson, toml: highlightToml };
+	const tokens = $derived(lang ? highlight[lang](text) : null);
 </script>
 
 <figure>
