@@ -36,7 +36,7 @@ export const groups: { label: string; pages: DocPage[] }[] = [
 			{
 				slug: 'sessions',
 				title: 'Sessions',
-				summary: 'Listening with friends through Sonora Sessions and Spotify Jams.'
+				summary: 'Listening with friends on any service through Sonora Sessions, and Spotify Jams.'
 			},
 			{
 				slug: 'shortcuts',
@@ -57,8 +57,8 @@ export const groups: { label: string; pages: DocPage[] }[] = [
 			},
 			{
 				slug: 'links',
-				title: 'Opening links',
-				summary: 'Opening music links from search, your browser or another app.'
+				title: 'Links',
+				summary: 'Opening music links in Sonora, and sharing links that open on any service.'
 			}
 		]
 	},
@@ -66,14 +66,25 @@ export const groups: { label: string; pages: DocPage[] }[] = [
 		label: 'Customizing',
 		pages: [
 			{
-				slug: 'settings',
-				title: 'Settings file',
-				summary: 'Where settings.json is, the keys only it has, and the Nix modules.'
+				slug: 'appearance',
+				title: 'Appearance',
+				summary:
+					'The background image, the colors behind page headers, moving buttons, and the mini player.'
 			},
 			{
 				slug: 'themes',
 				title: 'Themes',
 				summary: 'Installing community themes, and writing your own as a JSON file.'
+			},
+			{
+				slug: 'settings',
+				title: 'Settings file',
+				summary: 'Where settings.toml is, the keys only it has, and the Nix modules.'
+			},
+			{
+				slug: 'settings-reference',
+				title: 'Settings reference',
+				summary: 'Every key of settings.toml, its default and what it does.'
 			}
 		]
 	},

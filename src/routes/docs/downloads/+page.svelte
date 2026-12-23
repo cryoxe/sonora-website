@@ -9,8 +9,8 @@
 <h1>Downloads and offline</h1>
 <h2 id="downloading">Downloading</h2>
 <p>
-	Press the download button on an album or playlist. Downloads work with every service except local
-	files, which are already on disk.
+	Press the download button on an album or playlist. Downloads work with every service except
+	SoundCloud. Local files are already on disk.
 </p>
 <p>
 	A downloaded playlist stays in step with the service, so songs added to it download too. Downloads

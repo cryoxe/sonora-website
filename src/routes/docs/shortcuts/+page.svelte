@@ -17,6 +17,13 @@
 	const navigation: Shortcut[] = [
 		{ keys: ['Ctrl', 'K'], action: 'Quick search' },
 		{ keys: ['Ctrl', 'F'], action: 'Open search' },
+		{ keys: ['Ctrl', '`'], action: 'Go to Home' },
+		{ keys: ['Ctrl', 'H'], action: 'Go to Recents' },
+		{ keys: ['Ctrl', '1'], action: 'Go to Songs' },
+		{ keys: ['Ctrl', '2'], action: 'Go to Albums' },
+		{ keys: ['Ctrl', '3'], action: 'Go to Artists' },
+		{ keys: ['Ctrl', '4'], action: 'Go to Playlists' },
+		{ keys: ['Ctrl', '5'], action: 'Go to Radio' },
 		{
 			keys: ['/'],
 			action: 'Filter the current page. The arrow and page keys walk what it finds.'
@@ -33,6 +40,7 @@
 		{ keys: ['F'], action: 'Open or close the fullscreen player' },
 		{ keys: ['Q'], action: 'Show or hide the queue' },
 		{ keys: ['L'], action: 'Show or hide the lyrics' },
+		{ keys: ['Ctrl', 'B'], action: 'Show or hide the sidebar' },
 		{ keys: ['F11'], action: 'Make the window fill the screen, or go back' },
 		{ keys: ['Ctrl', '+'], action: 'Make the text bigger' },
 		{ keys: ['Ctrl', '-'], action: 'Make the text smaller' },
@@ -126,8 +134,8 @@
 
 <h1>Shortcuts</h1>
 <p>
-	On macOS, use <kbd>⌘</kbd> for <kbd>Ctrl</kbd>, except for Previous and Next song, and
-	<kbd>⌥</kbd>
+	On macOS, use <kbd>⌘</kbd> for <kbd>Ctrl</kbd>, except for Previous and Next song, Home and
+	Recents, and <kbd>⌥</kbd>
 	for <kbd>Alt</kbd>. Change any shortcut in <MenuPath steps={['Settings', 'Keybinds']} />. Shuffle
 	and Repeat have no key until you set one there.
 </p>

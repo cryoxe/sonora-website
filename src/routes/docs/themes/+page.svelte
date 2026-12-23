@@ -29,15 +29,6 @@
   fjord/
     night.json    "name": "Fjord Night"
     day.json      "name": "Fjord Day"`;
-
-	const overrides = `"appearance": {
-  "theme": "catppuccin/mocha",
-  "theme_overrides": {
-    "primary": "#f5a97f",
-    "primary_foreground": "#1e1e2e",
-    "progress_bar": "#f5a97f"
-  }
-}`;
 </script>
 
 <svelte:head>
@@ -85,7 +76,8 @@
 <h2 id="replacing">Changing a built-in theme</h2>
 <p>
 	Copy its file from <a href="{repo}/tree/main/assets/themes"><code>assets/themes</code></a> to the same
-	path in your themes folder and edit it.
+	path in your themes folder and edit it. This is also how to change a color or two, since settings.toml
+	has no color keys.
 </p>
 
 <h2 id="tokens">Color tokens</h2>
@@ -104,9 +96,3 @@
 		{/each}
 	</tbody>
 </table>
-
-<h2 id="overrides">Changing a single color</h2>
-<p>
-	To change a color or two on any theme, add <code>theme_overrides</code> to settings.json instead.
-</p>
-<Code label="settings.json" lang="json" text={overrides} />

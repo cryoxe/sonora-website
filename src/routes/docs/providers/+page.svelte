@@ -14,6 +14,10 @@
 		},
 		{ provider: 'Apple Music', levels: 'High: AAC 256 kbps. Low: 64 kbps.' },
 		{
+			provider: 'SoundCloud',
+			levels: 'High: AAC 256 kbps with Go+. Normal: 160 kbps. Low: 96 kbps.'
+		},
+		{
 			provider: 'Deezer',
 			levels:
 				'Hi-res: FLAC up to 24-bit 192 kHz. Lossless: FLAC 16-bit 44.1 kHz. High: MP3 320 kbps. Normal: MP3 128 kbps.'
@@ -75,10 +79,25 @@
 	Sign in with Google, paste your cookies, or use guest mode. Premium isn't needed. The Sessions
 	button casts to TVs and speakers on your network.
 </p>
+<p>
+	If your sign-in has several channels or Google accounts, switch between them from the account menu
+	or in <MenuPath steps={['Settings', 'General', 'Streaming services']} />.
+</p>
 
 <h2 id="apple-music">Apple Music</h2>
 <p>
 	You need an active subscription and the <a href="#widevine">Widevine module</a>.
+</p>
+
+<h2 id="soundcloud">SoundCloud</h2>
+<p>
+	Sign in through the SoundCloud window or paste your cookies. A free account works, but songs that
+	need Go+ don't play without it.
+</p>
+<p>
+	Some label releases are protected and need the <a href="#widevine">Widevine module</a>. They play
+	only on Linux, because SoundCloud refuses Sonora the license on Windows and macOS. Songs can't be
+	downloaded.
 </p>
 
 <h2 id="deezer">Deezer</h2>
@@ -97,8 +116,12 @@
 	<MenuPath steps={['Settings', 'General', 'Streaming services', 'Library']} />.
 </p>
 <p>
-	On Navidrome, <strong>Copy link</strong> on a song, album, artist or playlist copies a public share
-	link, unless the server has sharing turned off.
+	To change a server's address or sign-in, or to give it a name, press the pencil on its card in
+	<MenuPath steps={['Settings', 'General', 'Streaming services']} />.
+</p>
+<p>
+	On Navidrome, the link to the server under <strong>Copy link</strong> is a public share link, unless
+	the server has sharing turned off.
 </p>
 
 <h2 id="jellyfin">Jellyfin</h2>
@@ -185,7 +208,8 @@
 
 <h2 id="widevine">Widevine</h2>
 <p>
-	Apple Music needs Google's Widevine module. Sonora uses the one from your browser, or downloads it
-	under <MenuPath steps={['Settings', 'Playback', 'Widevine module']} />. Download it there if Apple
-	Music tracks fail to play.
+	Apple Music and label releases on SoundCloud need Google's Widevine module. Sonora uses the one
+	from your browser, or downloads it under <MenuPath
+		steps={['Settings', 'Playback', 'Widevine module']}
+	/>. Download it there if those songs fail to play.
 </p>
