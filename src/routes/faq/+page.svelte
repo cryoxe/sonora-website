@@ -83,15 +83,15 @@
 
 				<Question id="linux-no-sound" question="Why is there no sound on Linux?">
 					<p>
-						Sonora plays through ALSA. If it says <strong
-							>Sonora cannot reach your sound server</strong
-						>, you're missing the ALSA bridge to your sound server. Install
-						<code>pipewire-alsa</code> on PipeWire or <code>pulseaudio-alsa</code> on PulseAudio, then
-						restart Sonora. The AppImage doesn't bundle it either.
+						Sonora plays through PipeWire or PulseAudio, and falls back to ALSA when neither
+						answers. If it says <strong>Sonora cannot reach your sound server</strong>, it fell back
+						and ALSA has no route to the server. Install <code>pipewire-pulse</code> and
+						<code>pipewire-alsa</code> on PipeWire, or <code>pulseaudio-alsa</code> on PulseAudio, then
+						restart Sonora. The AppImage doesn't bundle them either.
 					</p>
 					<p>
-						<strong>No sound output</strong> means the bridge is there but your audio device didn't open.
-						Check that it's connected and that no other app holds it.
+						If it says <strong>No sound output</strong>, see
+						<a href="/faq#no-sound-output">the answer for that message</a>.
 					</p>
 				</Question>
 
@@ -165,6 +165,28 @@
 
 			<h2>Playback</h2>
 			<div class="questions">
+				<Question id="no-sound-output" question="Why does Sonora say No sound output?">
+					<p>Your audio device didn't open. Try these in order:</p>
+					<ul>
+						<li>
+							Pick another device in
+							<MenuPath steps={['Settings', 'Playback', 'Sound', 'Output device']} />. If you had
+							picked one under <strong>Direct to hardware</strong>, go back to
+							<strong>System default</strong>.
+						</li>
+						<li>Close other apps that may be holding the device for themselves.</li>
+						<li>
+							If you listen through a monitor or TV over HDMI or DisplayPort, choose a different
+							profile or format for it in your system's sound settings. On Linux, the profiles are
+							in the Configuration tab of <code>pavucontrol</code>.
+						</li>
+					</ul>
+					<p>
+						Still silent? The <a href="/docs/logs">log</a> has the reason on the line with
+						<code>cannot open audio output</code>.
+					</p>
+				</Question>
+
 				<Question id="widevine" question="Why won't Apple Music play?">
 					<p>
 						Apple Music needs the Widevine module. When none of your browsers has a copy, Sonora
